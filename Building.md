@@ -10,17 +10,21 @@ To build a riban fluidbox on Raspberry Pi with PCM5102 I2S audio interface:
 * Remote login:
   * ssh pi@raspberrypi.local
   * password: raspberry
-* Change password
-  * passwd
 * sudo raspi-config
   * Change password
   * Change hostname: fluidbox1
   * Disable serial console, enable serial port
   * Update
-* Soundcard
+* Soundcard and audio
   * sudo vi /boot/config.txt
-  * #dtparam=audio=on
-  * dtoverlay=hifiberry-dac
+    * #dtparam=audio=on
+    * dtoverlay=hifiberry-dac
+  * sudo vi /etc/security/limits.conf
+    * @audio - rtprio 90
+    * @audio - nice -10
+    * @audio - memlock 500000
+  * sudo reboot
+
 * MIDI
   * sudo apt install midisport-firmware
 * Development tools
@@ -37,8 +41,6 @@ To build a riban fluidbox on Raspberry Pi with PCM5102 I2S audio interface:
 * cmake ..
 * make
 * sudo make install
-		LD_LIBRARY_PATH=/usr/local/lib
-		export LD_LIBRARY_PATH
 		
 ## pyfluidsynth
 * cd ~
