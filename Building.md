@@ -57,7 +57,8 @@ To build a riban fluidbox on Raspberry Pi with PCM5102 I2S audio interface:
 * cd fluidbox
 * pip3 install tornado
 * sudo apt install fluid-soundfont-gm fluid-soundfont-gs opl3-soundfont timgm6mb-soundfont
-* **TODO - Set up service**
-* ./fluidbox.py
+* sudo cp fluidbox.service /etc/systemd/system
+* sudo systemctl enable fluidbox.service
+* sudo reboot
 
 Fluidbox should start, automatically connect any MIDI inputs to the synth engine, start a web server on port 8000 and play the selected soundfont when MIDI input received.
