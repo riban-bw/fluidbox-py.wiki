@@ -48,14 +48,14 @@ To build a riban fluidbox on Raspberry Pi with PCM5102 I2S audio interface:
 * cd pyfluidsynth
 * git checkout fs2.1
 * sudo apt install python3-pip
-* pip3 install setuptools
+* sudo pip3 install setuptools
 * sudo python3 setup.py install
 
 ## fluidbox
 * cd ~
 * git clone https://github.com/riban-bw/fluidbox.git
 * cd fluidbox
-* pip3 install tornado
+* sudo pip3 install tornado
 * sudo apt install fluid-soundfont-gm fluid-soundfont-gs opl3-soundfont timgm6mb-soundfont
 * sudo cp fluidbox.service /etc/systemd/system
 * sudo systemctl enable fluidbox.service
